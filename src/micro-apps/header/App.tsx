@@ -12,6 +12,7 @@ const navLinks = [
   { to: '/hakkimda', label: 'Hakkımda' },
   { to: '/projeler', label: 'Projeler' },
   { to: '/blog', label: 'Blog Yazıları' },
+  { to: '/yer-imleri', label: 'Yer İmleri' },
   { to: '/iletisim', label: 'İletişim' },
 ] as const
 
