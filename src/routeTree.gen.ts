@@ -12,6 +12,7 @@
 
 import { Route as rootRoute } from './routes/__root'
 import { Route as YoutubeImport } from './routes/youtube'
+import { Route as YerImleriImport } from './routes/yer-imleri'
 import { Route as ProjelerImport } from './routes/projeler'
 import { Route as KullanimKosullariImport } from './routes/kullanim-kosullari'
 import { Route as IletisimImport } from './routes/iletisim'
@@ -27,6 +28,12 @@ import { Route as IndexImport } from './routes/index'
 const YoutubeRoute = YoutubeImport.update({
   id: '/youtube',
   path: '/youtube',
+  getParentRoute: () => rootRoute,
+} as any)
+
+const YerImleriRoute = YerImleriImport.update({
+  id: '/yer-imleri',
+  path: '/yer-imleri',
   getParentRoute: () => rootRoute,
 } as any)
 
@@ -151,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjelerImport
       parentRoute: typeof rootRoute
     }
+    '/yer-imleri': {
+      id: '/yer-imleri'
+      path: '/yer-imleri'
+      fullPath: '/yer-imleri'
+      preLoaderRoute: typeof YerImleriImport
+      parentRoute: typeof rootRoute
+    }
     '/youtube': {
       id: '/youtube'
       path: '/youtube'
@@ -173,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/iletisim': typeof IletisimRoute
   '/kullanim-kosullari': typeof KullanimKosullariRoute
   '/projeler': typeof ProjelerRoute
+  '/yer-imleri': typeof YerImleriRoute
   '/youtube': typeof YoutubeRoute
 }
 
@@ -186,6 +201,7 @@ export interface FileRoutesByTo {
   '/iletisim': typeof IletisimRoute
   '/kullanim-kosullari': typeof KullanimKosullariRoute
   '/projeler': typeof ProjelerRoute
+  '/yer-imleri': typeof YerImleriRoute
   '/youtube': typeof YoutubeRoute
 }
 
@@ -200,6 +216,7 @@ export interface FileRoutesById {
   '/iletisim': typeof IletisimRoute
   '/kullanim-kosullari': typeof KullanimKosullariRoute
   '/projeler': typeof ProjelerRoute
+  '/yer-imleri': typeof YerImleriRoute
   '/youtube': typeof YoutubeRoute
 }
 
@@ -215,6 +232,7 @@ export interface FileRouteTypes {
     | '/iletisim'
     | '/kullanim-kosullari'
     | '/projeler'
+    | '/yer-imleri'
     | '/youtube'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -227,6 +245,7 @@ export interface FileRouteTypes {
     | '/iletisim'
     | '/kullanim-kosullari'
     | '/projeler'
+    | '/yer-imleri'
     | '/youtube'
   id:
     | '__root__'
@@ -239,6 +258,7 @@ export interface FileRouteTypes {
     | '/iletisim'
     | '/kullanim-kosullari'
     | '/projeler'
+    | '/yer-imleri'
     | '/youtube'
   fileRoutesById: FileRoutesById
 }
@@ -253,6 +273,7 @@ export interface RootRouteChildren {
   IletisimRoute: typeof IletisimRoute
   KullanimKosullariRoute: typeof KullanimKosullariRoute
   ProjelerRoute: typeof ProjelerRoute
+  YerImleriRoute: typeof YerImleriRoute
   YoutubeRoute: typeof YoutubeRoute
 }
 
@@ -266,6 +287,7 @@ const rootRouteChildren: RootRouteChildren = {
   IletisimRoute: IletisimRoute,
   KullanimKosullariRoute: KullanimKosullariRoute,
   ProjelerRoute: ProjelerRoute,
+  YerImleriRoute: YerImleriRoute,
   YoutubeRoute: YoutubeRoute,
 }
 
@@ -288,6 +310,7 @@ export const routeTree = rootRoute
         "/iletisim",
         "/kullanim-kosullari",
         "/projeler",
+        "/yer-imleri",
         "/youtube"
       ]
     },
@@ -317,6 +340,9 @@ export const routeTree = rootRoute
     },
     "/projeler": {
       "filePath": "projeler.tsx"
+    },
+    "/yer-imleri": {
+      "filePath": "yer-imleri.tsx"
     },
     "/youtube": {
       "filePath": "youtube.tsx"

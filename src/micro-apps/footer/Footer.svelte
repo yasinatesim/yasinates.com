@@ -11,6 +11,7 @@
     { href: '/iletisim', label: 'İletişim' },
     { href: '/github', label: 'GitHub Projeleri' },
     { href: '/youtube', label: 'YouTube İçerikleri' },
+    { href: '/yer-imleri', label: 'Yer İmleri' },
   ]
 
   const socialLinks = [

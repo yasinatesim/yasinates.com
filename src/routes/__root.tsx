@@ -37,7 +37,7 @@ declare module '@tanstack/react-router' {
 // These pages only list GitHub repos / YouTube videos. AdSense forbids ads on screens whose content
 // comes from elsewhere, so a visit that lands on them never loads the ad script (they are also excluded in the
 // AdSense auto-ads settings).
-const AD_FREE_PATHS: Record<string, true> = { '/github': true, '/youtube': true }
+const AD_FREE_PATHS: Record<string, true> = { '/github': true, '/youtube': true, '/yer-imleri': true }
 const isAdFreePath = (pathname: string): boolean => AD_FREE_PATHS[pathname.replace(/\/+$/, '') || '/'] === true
 
 // Set when a client-side navigation has to become a full page load (see the `onBeforeNavigate` effect below).

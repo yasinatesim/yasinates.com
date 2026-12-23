@@ -4,7 +4,7 @@ import { Component, type CSSProperties, type ReactNode, Suspense, useMemo, useSt
 import { sharedQueryClient } from '~/micro-apps/_shared/queryClient'
 import { useGithubRepos, type GithubRepo } from '~/hooks/useGithubRepos'
 import { ArrowUpRightIcon, ForkIcon, RepoIcon, SearchIcon, StarIcon } from '~/assets/icons/react'
-import { SortSelect, type SelectOption } from './components/SortSelect'
+import { SortSelect, type SelectOption } from '~/micro-apps/_shared/select/SortSelect'
 import styles from './github.module.scss'
 
 type SortKey = 'new' | 'stars' | 'name'

@@ -3,7 +3,7 @@ import { fetchMediumPosts } from '~/utils/mediumArchive'
 
 const SITE = 'https://yasinates.com'
 
-const PAGES = ['/', '/hakkimda', '/projeler', '/blog', '/github', '/youtube', '/iletisim', '/gizlilik-politikasi', '/kullanim-kosullari']
+const PAGES = ['/', '/hakkimda', '/projeler', '/blog', '/github', '/youtube', '/yer-imleri', '/iletisim', '/gizlilik-politikasi', '/kullanim-kosullari']
 
 type SitemapEntry = { path: string; lastmod?: string }
 

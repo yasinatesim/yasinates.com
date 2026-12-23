@@ -1,6 +1,6 @@
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
 import { CheckIcon, ChevronDownIcon } from '~/assets/icons/react'
-import styles from '../github.module.scss'
+import styles from './select.module.scss'
 
 export type SelectOption<T extends string> = { value: T; label: string }
 

@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "sync:bookmarks": "node --env-file=.env scripts/sync-bookmarks.mjs",
     "build:micro-apps": "node scripts/build-micro-apps.mjs",
     "build:all": "npm run build:micro-apps && npm run build"
   },

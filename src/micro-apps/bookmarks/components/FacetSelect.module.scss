@@ -1,0 +1,134 @@
+.facet {
+  position: relative;
+}
+.facet__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-solid);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: border-color 0.2s ease;
+}
+.facet__btn:hover,
+.facet[data-open] .facet__btn {
+  border-color: var(--line-strong);
+}
+.facet__count {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.72rem;
+}
+.facet__chev {
+  color: var(--ink-3);
+  transition: transform 0.35s var(--ease-out);
+}
+.facet[data-open] .facet__chev {
+  transform: rotate(180deg);
+}
+.facet__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  width: 340px;
+  padding: 8px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--surface-solid) 97%, transparent);
+  box-shadow: var(--shadow-float);
+}
+.facet__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--hover);
+  color: var(--ink-3);
+}
+.facet__search:focus-within {
+  border-color: var(--accent-text);
+}
+.facet__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+}
+.facet__list {
+  max-height: 320px;
+  margin-top: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.facet__opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.facet__opt:hover,
+.facet__opt:focus-within {
+  background: var(--hover);
+  color: var(--ink);
+}
+.facet__opt input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.facet__opt span:not(:global(.mono)) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.facet__opt :global(.mono) {
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+.facet__note {
+  padding: 8px 10px 4px;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+/* Narrow screens: the panel spans the toolbar instead of hanging off its own button. */
+@media (max-width: 760px) {
+  .facet {
+    position: static;
+  }
+  .facet__panel {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .facet__chev {
+    transition: none;
+  }
+}

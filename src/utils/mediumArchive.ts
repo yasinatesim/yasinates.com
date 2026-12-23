@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { getStore, type Store } from '@netlify/blobs'
+import { openStore } from '~/utils/blobStore'
 import { countReadingMinutes, type MediumPost, type MediumPostListItem } from '~/utils/fetchBlogPosts'
 
 const MEDIUM_FEED_URL = 'https://medium.com/feed/@yasinatesim'
@@ -63,17 +63,11 @@ function isArchivedPost(value: unknown): value is ArchivedMediumPost {
   )
 }
 
-function openStore(): Store {
-  const siteID = process.env.NETLIFY_SITE_ID
-  const token = process.env.NETLIFY_AUTH_TOKEN
-  return siteID && token ? getStore({ name: STORE_NAME, siteID, token }) : getStore(STORE_NAME)
-}
-
 let cachedIndex: { at: number; archive: ArchivedMediumPost[] } | null = null
 
 async function readArchive(): Promise<ArchivedMediumPost[]> {
   if (cachedIndex && Date.now() - cachedIndex.at < INDEX_TTL_MS) return cachedIndex.archive
-  const raw: unknown = await openStore().get(INDEX_KEY, { type: 'json' })
+  const raw: unknown = await openStore(STORE_NAME).get(INDEX_KEY, { type: 'json' })
   const archive = Array.isArray(raw) ? raw.filter(isArchivedPost) : []
   cachedIndex = { at: Date.now(), archive }
   return archive
@@ -82,7 +76,7 @@ async function readArchive(): Promise<ArchivedMediumPost[]> {
 async function writeArchive(feed: MediumPost[], archive: ArchivedMediumPost[]): Promise<ArchivedMediumPost[]> {
   const update = updateArchive(feed, archive)
   if (!update.changed) return archive
-  const store = openStore()
+  const store = openStore(STORE_NAME)
   const bodies = new Map(feed.map((post) => [mediumHash(post), post.content]))
   await Promise.all(update.changedContent.map((hash) => store.set(`content/${hash}`, bodies.get(hash) ?? '')))
   await store.setJSON(INDEX_KEY, update.archive)
@@ -148,7 +142,7 @@ export async function fetchMediumPosts(): Promise<{ posts: MediumPost[]; complet
 
 export async function readArchivedMediumContent(hash: string): Promise<string> {
   try {
-    return (await openStore().get(`content/${hash}`, { type: 'text' })) ?? ''
+    return (await openStore(STORE_NAME).get(`content/${hash}`, { type: 'text' })) ?? ''
   } catch (e: unknown) {
     if (e instanceof Error) return ''
     throw e

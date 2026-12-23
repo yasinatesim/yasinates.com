@@ -64,6 +64,7 @@ const PAGES: ReadonlyArray<[label: string, href: string, keywords: string]> = [
   ['İletişim', '/iletisim', 'contact mail e-posta'],
   ['GitHub Projeleri', '/github', 'github repo acik kaynak'],
   ['YouTube İçerikleri', '/youtube', 'youtube muzik video cover'],
+  ['Yer İmleri', '/yer-imleri', 'yer imleri bookmarks github stars yildiz liste'],
 ]
 
 const SOCIALS: ReadonlyArray<[label: string, href: string, icon: string]> = [
