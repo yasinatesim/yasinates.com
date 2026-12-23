@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { sharedQueryClient } from '~/micro-apps/_shared/queryClient'
 import { SortSelect, type SelectOption } from '~/micro-apps/_shared/select/SortSelect'
-import { useBookmarks, type BookmarksData } from '~/hooks/useBookmarks'
+import { useBookmarks, useReadmeHits, type BookmarksData } from '~/hooks/useBookmarks'
 import {
   buildAiPrompt,
   countValues,
@@ -46,7 +46,17 @@ const DAY_OPTIONS: SelectOption<string>[] = [
 const number = new Intl.NumberFormat('tr-TR')
 const date = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' })
 
-function BookmarkCard({ repo, selected, onToggle }: { repo: Bookmark; selected: boolean; onToggle: (name: string) => void }) {
+function BookmarkCard({
+  repo,
+  viaReadme,
+  selected,
+  onToggle,
+}: {
+  repo: Bookmark
+  viaReadme: boolean
+  selected: boolean
+  onToggle: (name: string) => void
+}) {
   return (
     <article className={styles.card} data-selected={selected || undefined}>
       <label className={styles['card__pick']}>
@@ -76,6 +86,7 @@ function BookmarkCard({ repo, selected, onToggle }: { repo: Bookmark; selected: 
           </span>
           {repo.pushedAt && <span>{date.format(new Date(repo.pushedAt))}</span>}
           {repo.archived && <span className="chip">Arşiv</span>}
+          {viaReadme && <span className="chip">README'de geçiyor</span>}
         </p>
       </div>
     </article>
@@ -127,7 +138,8 @@ function Bookmarks({ data }: { data: BookmarksData }) {
   const topicOptions = useMemo(() => countValues(repos, (repo) => repo.topics), [repos])
 
   const deferredFilters = useDeferredValue(filters)
-  const results = useMemo(() => filterBookmarks(repos, deferredFilters), [repos, deferredFilters])
+  const readme = useReadmeHits(deferredFilters.searchReadmes ? deferredFilters.query : '')
+  const { results, direct } = useMemo(() => filterBookmarks(repos, deferredFilters, readme.hits), [repos, deferredFilters, readme.hits])
   const prompt = useMemo(
     () => (selected.size === 0 ? '' : buildAiPrompt(instruction, repos.filter((repo) => selected.has(repo.name)))),
     [instruction, repos, selected],
@@ -159,7 +171,7 @@ function Bookmarks({ data }: { data: BookmarksData }) {
           <SearchIcon />
           <input
             type="search"
-            placeholder="Depo, açıklama veya teknoloji ara…"
+            placeholder="Depo, açıklama, teknoloji veya README ara…"
             autoComplete="off"
             value={filters.query}
             onChange={(e) => update({ query: e.target.value })}
@@ -174,6 +186,10 @@ function Bookmarks({ data }: { data: BookmarksData }) {
         <label className={styles.check}>
           <input type="checkbox" checked={filters.hideArchived} onChange={(e) => update({ hideArchived: e.target.checked })} />
           Arşivlenenleri gizle
+        </label>
+        <label className={styles.check}>
+          <input type="checkbox" checked={filters.searchReadmes} onChange={(e) => update({ searchReadmes: e.target.checked })} />
+          README'lerde de ara
         </label>
       </div>
 
@@ -192,7 +208,10 @@ function Bookmarks({ data }: { data: BookmarksData }) {
 
       <div className={styles['results-bar']}>
         <p className="micro" aria-live="polite">
-          {number.format(results.length)} / {number.format(repos.length)} depo · veri: {date.format(new Date(data.generatedAt))}
+          {number.format(results.length)} / {number.format(repos.length)} depo
+          {results.length > direct && ` · ${number.format(results.length - direct)} tanesi README'den`}
+          {readme.isLoading && " · README'ler aranıyor…"}
+          {readme.isError && " · README'lerde aranamadı"} · veri: {date.format(new Date(data.generatedAt))}
         </p>
         <div className={styles['results-bar__actions']}>
           {search && (
@@ -213,8 +232,8 @@ function Bookmarks({ data }: { data: BookmarksData }) {
       </div>
 
       <div className={styles.grid}>
-        {results.slice(0, visible).map((repo) => (
-          <BookmarkCard key={repo.name} repo={repo} selected={selected.has(repo.name)} onToggle={toggle} />
+        {results.slice(0, visible).map((repo, i) => (
+          <BookmarkCard key={repo.name} repo={repo} viaReadme={i >= direct} selected={selected.has(repo.name)} onToggle={toggle} />
         ))}
       </div>
       {results.length === 0 && <p className={styles.note}>Bu filtreyle eşleşen depo yok.</p>}
